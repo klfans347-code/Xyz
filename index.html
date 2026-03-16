@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zillow \u2014 Find Your Dream Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue: #1277e1;
+    --dark: #0a0a0a;
+    --cream: #f5f2ec;
+    --white: #ffffff;
+    --gray: #6b7280;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* \u2500\u2500 NAVBAR \u2500\u2500 */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(255,255,255,0.95); border-bottom-color: #e5e7eb; }
+  nav.scrolled .nav-link { color: var(--dark); }
+  nav.scrolled .logo { color: var(--dark); }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: white; letter-spacing: -0.5px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logo-icon {
+    width: 28px; height: 28px; background: var(--blue);
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 16px; height: 16px; fill: white; }
+
+  .nav-links { display: flex; gap: 32px; }
+  .nav-link {
+    color: rgba(255,255,255,0.85); text-decoration: none;
+    font-size: 14px; font-weight: 500; letter-spacing: 0.2px;
+    transition: color 0.2s;
+  }
+  .nav-link:hover { color: white; }
+  .nav-link.active {
+    background: rgba(255,255,255,0.15); padding: 6px 16px;
+    border-radius: 20px; color: white;
+  }
+  nav.scrolled .nav-link.active { background: var(--dark); color: white; }
+
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-side-links { display: flex; flex-direction: column; font-size: 12px; color: rgba(255,255,255,0.7); text-align: right; gap: 2px; }
+  nav.scrolled .nav-side-links { color: var(--gray); }
+  .nav-side-links a { color: inherit; text-decoration: none; }
+  .btn-started {
+    background: white; color: var(--dark); border: none;
+    padding: 9px 20px; border-radius: 20px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-started:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+  nav.scrolled .btn-started { background: var(--dark); color: white; }
+
+  /* \u2500\u2500 HERO \u2500\u2500 */
+  .hero {
+    position: relative; height: 100vh; overflow: hidden;
+    display: flex; align-items: flex-end;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
